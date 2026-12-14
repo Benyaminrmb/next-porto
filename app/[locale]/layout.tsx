@@ -51,6 +51,14 @@ const manrope = localFont({
   style: 'normal',
 })
 
+const iranSansX = localFont({
+  variable: '--font-iran-sans-x',
+  display: 'swap',
+  src: '../fonts/IRANSansXV.woff2',
+  weight: '100 900',
+  style: 'normal',
+})
+
 export default async function LocaleLayout({
   children,
   params,
@@ -73,7 +81,7 @@ export default async function LocaleLayout({
       dir={locale === 'fa' ? 'rtl' : 'ltr'}
       suppressHydrationWarning>
       <body
-        className={`antialiased ${manrope.variable} ${GeistMono.variable} ${ravi.variable}`}>
+        className={`antialiased ${manrope.variable} ${GeistMono.variable} ${ravi.variable} ${iranSansX.variable}`}>
         <NextIntlClientProvider locale={locale} messages={messages}>
           <ClientLayout>{children}</ClientLayout>
         </NextIntlClientProvider>

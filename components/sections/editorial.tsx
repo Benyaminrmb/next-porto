@@ -423,19 +423,21 @@ export function ExperienceEditorial({
   resume?: boolean
 }) {
   const t = C({locale})
+  const fa = locale === 'fa'
   return (
-    <div className="page shell">
+    <div className={`page shell ${resume ? 'resume-editorial' : ''}`}>
       <PageIntro
-        eyebrow={resume ? 'Curriculum vitae' : t.experience}
-        title={t.experienceTitle}
-        description={data.description}
+        eyebrow={resume ? (fa ? 'رزومه' : 'Curriculum vitae') : t.experience}
+        title={resume ? (fa ? 'تجربه‌ها و مهارت‌هایی که در مسیر کار ساخته‌ام.' : 'The work, systems, and skills I’ve grown through.') : t.experienceTitle}
+        description={resume ? (fa ? 'مسیر حرفه‌ای و تجربه‌های کاری من در ساخت و بهبود محصولات نرم‌افزاری.' : 'A considered overview of my work in building and improving software products.') : data.description}
       />
       {resume && (
-        <a className="button" href="/resume.pdf" download>
+        <a className="button primary resume-download" href="/resume.pdf" download="Benyamin-Bolhassani-Resume.pdf">
           <Download size={17} />
-          {t.download}
+          {fa ? 'دانلود رزومه PDF' : 'Download résumé PDF'}
         </a>
       )}
+      {resume && <p className="resume-updated">{fa ? 'برای نسخه کامل و قابل چاپ، فایل PDF را دریافت کنید.' : 'For the complete, printable version, download the PDF.'}</p>}
       <section className="timeline-section">
         <h2>{t.experience}</h2>
         {data.workExperience.map((x) => (
@@ -460,6 +462,8 @@ export function ExperienceEditorial({
           </article>
         ))}
       </section>
+      {resume && <section className="resume-skills-editorial"><h2>{fa ? 'مهارت‌ها' : 'Skills'}</h2><div className="resume-skill-groups">{data.skillGroups?.map(group => <article key={group.group}><h3>{group.group}</h3><p>{group.items.join(' · ')}</p></article>)}</div></section>}
+      {resume && data.languages.length > 0 && <section className="resume-skills-editorial resume-language-list"><h2>{fa ? 'زبان‌ها' : 'Languages'}</h2><p>{data.languages.map(language => `${language.name} · ${language.level}`).join('　 /　 ')}</p></section>}
       <section className="timeline-section">
         <h2>{t.education}</h2>
         {data.education.map((x) => (

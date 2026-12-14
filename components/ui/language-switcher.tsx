@@ -17,8 +17,7 @@ export function LanguageSwitcher() {
   const currentLocale = pathname.startsWith('/fa') ? 'fa' : 'en';
 
   const switchLocale = (locale: string) => {
-    const pathnameWithoutLocale = pathname.replace(/^\/(en|fa)/, '');
-    const newPath = `/${locale}${pathnameWithoutLocale || ''}`;
+    const newPath = pathname.replace(/^\/(en|fa)/, `/${locale}`) || `/${locale}`;
     router.push(newPath);
   };
 

@@ -8,14 +8,14 @@ import FooterClean from '@/components/main/footer/footer-clean'
 
 export function ClientLayout({children}: {children: React.ReactNode}) {
   const pathname = usePathname()
-  const resumeHome = /^\/(en|fa)\/?$/.test(pathname || '')
+  const personalHome = /^\/(en|fa)\/?$/.test(pathname || '')
   return (
-    <ThemeProvider attribute="class" defaultTheme="light" enableSystem={false} disableTransitionOnChange>
+      <ThemeProvider attribute="class" forcedTheme="light" defaultTheme="light" enableSystem={false} disableTransitionOnChange>
       <HeroUIProvider>
         <div className="flex min-h-screen flex-col">
-          {!resumeHome && <HeaderClean />}
+          {!personalHome && <HeaderClean />}
           <div className="flex-1">{children}</div>
-          {!resumeHome && <FooterClean />}
+          {!personalHome && <FooterClean />}
         </div>
       </HeroUIProvider>
     </ThemeProvider>

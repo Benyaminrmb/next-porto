@@ -10,8 +10,16 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const { locale } = await params
   const data = await getData(locale)
   return {
-    title: `Resume | ${data.name}`,
-    description: data.description,
+    title: locale === 'fa' ? `رزومه | ${data.name}` : `Résumé | ${data.name}`,
+    description: locale === 'fa'
+      ? 'تجربه کاری، تحصیلات و مهارت‌های بنیامین بوالحسنی.'
+      : 'Work experience, education, and selected technical skills.',
+    alternates: {canonical: `/${locale}/resume`, languages: {en: '/en/resume', fa: '/fa/resume'}},
+    openGraph: {
+      title: locale === 'fa' ? `رزومه | ${data.name}` : `Résumé | ${data.name}`,
+      description: data.description,
+      locale: locale === 'fa' ? 'fa_IR' : 'en_US',
+    },
   }
 }
 

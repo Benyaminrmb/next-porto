@@ -15,8 +15,8 @@ export default function FooterClean() {
           </Link>
           <p>
             {l === 'fa'
-              ? 'مهندس نرم‌افزار فول‌استک و هوش مصنوعی.'
-              : 'Full-stack software and AI engineer.'}
+              ? 'هنوز کنجکاوم، هنوز در حال یادگیری.'
+              : 'Still curious. Still learning.'}
           </p>
         </div>
         <nav>
